@@ -3,7 +3,7 @@
 Sistema Integral de Gestión Hospitalaria. Grupo GR04.
 
 ## Requisitos
-- SDK de .NET 10
+- SDK de .NET 9
 - MongoDB en `localhost:27017` y mongosh
 
 ## Ejecución
