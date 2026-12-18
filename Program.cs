@@ -12,6 +12,7 @@ builder.Services.AddSingleton<IMongoClient>(
 builder.Services.AddSingleton(sp => sp.GetRequiredService<IMongoClient>()
     .GetDatabase(builder.Configuration["MongoDB:Base"]));
 builder.Services.AddSingleton<UsuarioDAO>();
+builder.Services.AddSingleton<DepartamentoDAO>();
 
 // Sesión autenticada con cookie: expira tras 30 minutos de inactividad.
 builder.Services

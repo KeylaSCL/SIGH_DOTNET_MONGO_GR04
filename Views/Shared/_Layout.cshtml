@@ -21,9 +21,10 @@
 
     <div class="franja">
         <span>@ViewData["Franja"]</span>
+        @await RenderSectionAsync("AccionesFranja", required: false)
     </div>
 
-    <div class="contenido">
+    <div class="contenido @ViewData["ClaseContenido"]">
         @RenderBody()
     </div>
 

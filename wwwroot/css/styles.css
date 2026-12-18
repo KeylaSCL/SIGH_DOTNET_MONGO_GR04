@@ -438,3 +438,16 @@ body { background: linear-gradient(180deg, #EEF6FC 0%, #DCEBF7 100%); background
     .marca-nombre { font-size: 1.6rem; }
     .marca-sub { font-size: .68rem; }
 }
+
+/* ============ CARGOS ============ */
+.campo select {
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 1rem;
+    border: 1.5px solid var(--color-borde);
+    border-radius: 10px;
+    background: #fff;
+}
+.form-fila { display: inline; margin: 0; }
+a.btn-tabla { display: inline-block; text-decoration: none; }
+.boton:disabled { opacity: .5; cursor: not-allowed; }

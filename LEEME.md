@@ -1,6 +1,6 @@
-# SIGH - Login (ASP.NET Core MVC + MongoDB)
+# SIGH - Login y CRUD de departamentos (ASP.NET Core MVC + MongoDB)
 
-Inicio de sesión del Sistema Integral de Gestión Hospitalaria. Grupo GR04.
+Sistema Integral de Gestión Hospitalaria. Grupo GR04.
 
 ## Requisitos
 - SDK de .NET 10
@@ -9,8 +9,9 @@ Inicio de sesión del Sistema Integral de Gestión Hospitalaria. Grupo GR04.
 ## Ejecución
 ```
 mongosh mongo/01_usuarios.js
+mongosh mongo/02_departamentos.js
 dotnet run
 ```
-Abrir http://localhost:5080
+Abrir http://localhost:5080, iniciar sesión y entrar a **Departamentos**.
 
 Usuario de prueba: `ADMIN` / `Admin123*`

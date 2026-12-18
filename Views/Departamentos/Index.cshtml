@@ -1,0 +1,210 @@
+@model DepartamentosViewModel
+@{
+    Layout = null;
+    var errores = ViewData.ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).ToList();
+    var total = Model.Departamentos.Count;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gestión de departamentos | SIGH</title>
+    <link rel="icon" type="image/svg+xml" href="~/img/favicon.svg" />
+    <link rel="stylesheet" href="~/css/styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/departamentos.css" asp-append-version="true" />
+</head>
+<body class="crud-premium">
+    <header class="encabezado">
+        <div class="marca">
+            <partial name="_Logo" />
+            <div class="marca-texto">
+                <span class="marca-nombre">SIGH</span>
+                <span class="marca-sub">Sistema Integral de Gestión Hospitalaria</span>
+            </div>
+        </div>
+        <span class="dep-header-label">Administración hospitalaria</span>
+    </header>
+
+    <div class="franja dep-topbar">
+        <span>Gestión de datos <span class="dep-topbar-separador">/</span> Departamentos</span>
+        <a class="boton boton-franja" style="text-decoration:none" asp-controller="Inicio" asp-action="Index">Volver al inicio</a>
+    </div>
+
+    <main class="dep-main">
+        <div class="dep-shell">
+            <div class="dep-introduccion">
+                <div class="dep-intro-copy">
+                    <span class="dep-eyebrow">MÓDULO DE DATOS</span>
+                    <h1>Gestión de departamentos</h1>
+                    <p>Registre y administre las áreas del hospital desde un solo lugar. Puede buscar, editar o eliminar registros de forma sencilla.</p>
+                </div>
+                <div class="dep-counter" aria-label="Número de departamentos registrados">
+                    <span class="dep-counter-num">@total</span>
+                    <span class="dep-counter-caption">Departamentos<br />registrados</span>
+                </div>
+            </div>
+
+            @if (TempData["Mensaje"] is string mensaje)
+            {
+                <ul class="mensajes dep-mensajes"><li class="msg-info">@mensaje</li></ul>
+            }
+            @if (Model.Edicion is null && errores.Count > 0)
+            {
+                <ul class="mensajes dep-mensajes">
+                    @foreach (var error in errores)
+                    {
+                        <li class="msg-error">@error</li>
+                    }
+                </ul>
+            }
+
+            <div class="dep-grid">
+                <section class="dep-card dep-card-crear" aria-labelledby="tituloCrear">
+                    <div class="dep-card-heading">
+                        <span class="dep-step">01</span>
+                        <div>
+                            <h2 id="tituloCrear">Nuevo departamento</h2>
+                            <p>Complete los datos para registrar un área nueva.</p>
+                        </div>
+                    </div>
+
+                    <form asp-action="Registrar" method="post" class="dep-form">
+                        <div class="dep-field">
+                            <label asp-for="Nuevo.Codigo">Código del departamento</label>
+                            <input asp-for="Nuevo.Codigo" type="text" maxlength="3" required />
+                            <small>Exactamente 3 caracteres. Ejemplo: D01</small>
+                        </div>
+                        <div class="dep-field">
+                            <label asp-for="Nuevo.Descripcion">Descripción</label>
+                            <input asp-for="Nuevo.Descripcion" type="text" maxlength="50" required />
+                            <small>Nombre reconocible, por ejemplo: Radiología.</small>
+                        </div>
+                        <div class="dep-form-actions">
+                            <button type="submit" class="dep-btn dep-btn-primary">Registrar departamento</button>
+                            @* Recarga la página para vaciar el formulario sin validar. *@
+                            <button type="submit" class="dep-btn dep-btn-outline" form="formLimpiar">Limpiar campos</button>
+                        </div>
+                    </form>
+                    <form id="formLimpiar" action="/departamentos" method="get"></form>
+                    <div class="dep-hint">
+                        <strong>Consejo</strong>
+                        <span>El código identifica cada departamento y no podrá modificarse después. Compruébelo antes de guardar.</span>
+                    </div>
+                </section>
+
+                <section class="dep-card dep-card-lista" aria-labelledby="tituloListado">
+                    <div class="dep-card-heading dep-list-heading">
+                        <div class="dep-title-inline">
+                            <span class="dep-step">02</span>
+                            <div>
+                                <h2 id="tituloListado">Departamentos registrados</h2>
+                                <p>Encuentre un área y seleccione la acción que necesita.</p>
+                            </div>
+                        </div>
+                        <span class="dep-count-chip">@total en total</span>
+                    </div>
+
+                    @if (total > 0)
+                    {
+                        <div class="dep-toolbar">
+                            <div class="dep-search-wrap">
+                                <label for="buscadorDepartamentos">Buscar departamento</label>
+                                <div class="dep-search-controls">
+                                    <input id="buscadorDepartamentos" type="search"
+                                           placeholder="Código o nombre del departamento" autocomplete="off" />
+                                    <button type="button" id="btnLimpiarBusqueda" class="dep-btn-search-clear">Limpiar</button>
+                                </div>
+                            </div>
+                            <span id="contadorDepartamentos" class="dep-results-count" aria-live="polite"></span>
+                        </div>
+
+                        <div class="dep-table-scroll">
+                            <table class="tabla dep-table">
+                                <thead>
+                                    <tr><th>Código</th><th>Descripción</th><th>Acciones</th></tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var d in Model.Departamentos)
+                                    {
+                                        <tr>
+                                            <td class="col-codigo"><span class="dep-code">@d.Codigo</span></td>
+                                            <td class="col-desc">@d.Descripcion</td>
+                                            <td class="col-acciones">
+                                                <div class="dep-row-actions">
+                                                    <form asp-action="Index" method="get" class="form-fila">
+                                                        <button type="submit" name="editar" value="@d.Codigo" class="dep-row-btn dep-row-btn-edit">Editar</button>
+                                                    </form>
+                                                    <form asp-action="Eliminar" method="post" class="form-fila" data-codigo="@d.Codigo"
+                                                          onsubmit="return confirm('¿Eliminar el departamento ' + this.dataset.codigo + '? Esta acción no se puede deshacer.');">
+                                                        <input type="hidden" name="codigo" value="@d.Codigo" />
+                                                        <button type="submit" class="dep-row-btn dep-row-btn-delete">Eliminar</button>
+                                                    </form>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="sinResultados" class="dep-filter-empty oculto" role="status">
+                            No se encontraron departamentos que coincidan con la búsqueda.
+                        </div>
+                        <p class="dep-table-note">Editar cambia la descripción. Eliminar quita el departamento seleccionado de forma definitiva.</p>
+                    }
+                    else
+                    {
+                        <div class="dep-empty">
+                            <div class="dep-empty-icon" aria-hidden="true">+</div>
+                            <h3>Aún no hay departamentos</h3>
+                            <p>Comience registrando el primero en el formulario de la izquierda.</p>
+                        </div>
+                    }
+                </section>
+            </div>
+        </div>
+    </main>
+
+    @if (Model.Edicion is not null)
+    {
+        <div class="dep-modal-backdrop">
+            <section class="dep-dialog" role="dialog" aria-modal="true" aria-labelledby="depDialogTitulo" style="border-top-color:#db7f56">
+                <div class="dep-dialog-header">
+                    <span class="dep-eyebrow">EDITAR REGISTRO</span>
+                    <h2 id="depDialogTitulo">Modificar departamento</h2>
+                    <p>Revise la información y guarde los cambios en la descripción.</p>
+                </div>
+
+                @if (errores.Count > 0)
+                {
+                    <ul class="mensajes dep-mensajes">
+                        @foreach (var error in errores)
+                        {
+                            <li class="msg-error">@error</li>
+                        }
+                    </ul>
+                }
+
+                <form asp-action="Actualizar" method="post" class="dep-form">
+                    <div class="dep-field">
+                        <label asp-for="Edicion!.Codigo">Código (no editable)</label>
+                        <input asp-for="Edicion!.Codigo" type="text" class="dep-readonly" readonly />
+                    </div>
+                    <div class="dep-field">
+                        <label asp-for="Edicion!.Descripcion">Descripción</label>
+                        <input asp-for="Edicion!.Descripcion" type="text" maxlength="50" required />
+                        <small>Puede escribir hasta 50 caracteres.</small>
+                    </div>
+                    <div class="dep-dialog-actions">
+                        <a class="dep-btn dep-btn-outline" style="text-align:center;text-decoration:none" asp-action="Index">Cancelar</a>
+                        <button type="submit" class="dep-btn dep-btn-primary">Guardar cambios</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    }
+
+    <footer class="pie">SIGH · Grupo SIGH_GR04</footer>
+    <script src="~/js/buscador.js" asp-append-version="true"></script>
+</body>
+</html>

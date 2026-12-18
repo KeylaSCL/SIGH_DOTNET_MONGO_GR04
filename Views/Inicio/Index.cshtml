@@ -3,6 +3,13 @@
     ViewData["Franja"] = "Panel principal";
 }
 
+@section AccionesFranja {
+    <a class="boton boton-franja" style="text-decoration:none" asp-controller="Departamentos" asp-action="Index">Departamentos</a>
+    <form asp-controller="Login" asp-action="CerrarSesion" method="post">
+        <button type="submit" class="boton boton-franja">Cerrar sesión</button>
+    </form>
+}
+
 <div class="tarjeta tarjeta-ancha tarjeta-mascota">
     <div class="mascota-flotante"><partial name="_Mascota" /></div>
 
@@ -12,8 +19,4 @@
         <span class="etiqueta">Usuario autenticado: </span>
         <span class="valor">@User.Identity!.Name</span>
     </div>
-
-    <form asp-controller="Login" asp-action="CerrarSesion" method="post">
-        <button type="submit" class="boton">Cerrar sesión</button>
-    </form>
 </div>
