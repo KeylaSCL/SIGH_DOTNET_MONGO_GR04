@@ -1,0 +1,39 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+    ViewData["Franja"] = "Acceso seguro para el personal autorizado";
+}
+
+<div class="tarjeta tarjeta-mascota">
+    <div class="mascota-flotante"><partial name="_Mascota" /></div>
+
+    <h1>Sistema Integral de Gestión Hospitalaria</h1>
+    <h2>Inicio de sesión</h2>
+
+    <form asp-controller="Login" asp-action="IniciarSesion" method="post">
+
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <ul class="mensajes">
+                @foreach (var error in new[] { "", "Codigo", "Clave" }
+                    .SelectMany(campo => ViewData.ModelState[campo]?.Errors ?? []))
+                {
+                    <li class="msg-error">@error.ErrorMessage</li>
+                }
+            </ul>
+        }
+
+        <div class="campo">
+            <label asp-for="Codigo">Usuario</label>
+            <input asp-for="Codigo" type="text" required autocomplete="username" />
+        </div>
+
+        <div class="campo">
+            <label asp-for="Clave">Contraseña</label>
+            <input asp-for="Clave" required autocomplete="current-password" />
+        </div>
+
+        <button type="submit" class="boton">Iniciar sesión</button>
+
+    </form>
+</div>

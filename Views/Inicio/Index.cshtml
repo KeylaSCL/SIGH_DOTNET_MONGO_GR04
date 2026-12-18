@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Inicio";
+    ViewData["Franja"] = "Panel principal";
+}
+
+<div class="tarjeta tarjeta-ancha tarjeta-mascota">
+    <div class="mascota-flotante"><partial name="_Mascota" /></div>
+
+    <h1>Bienvenido al Sistema Hospitalario SIGH</h1>
+
+    <div class="usuario-activo">
+        <span class="etiqueta">Usuario autenticado: </span>
+        <span class="valor">@User.Identity!.Name</span>
+    </div>
+
+    <form asp-controller="Login" asp-action="CerrarSesion" method="post">
+        <button type="submit" class="boton">Cerrar sesión</button>
+    </form>
+</div>

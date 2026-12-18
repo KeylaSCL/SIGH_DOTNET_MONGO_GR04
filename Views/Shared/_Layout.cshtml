@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - SIGH</title>
+    <link rel="icon" type="image/svg+xml" href="~/img/favicon.svg" />
+    <link rel="stylesheet" href="~/css/styles.css" asp-append-version="true" />
+</head>
+<body>
+
+    <div class="encabezado">
+        <div class="marca">
+            <partial name="_Logo" />
+            <div class="marca-texto">
+                <span class="marca-nombre">SIGH</span>
+                <span class="marca-sub">Sistema Integral de Gestión Hospitalaria</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="franja">
+        <span>@ViewData["Franja"]</span>
+    </div>
+
+    <div class="contenido">
+        @RenderBody()
+    </div>
+
+    <div class="pie">SIGH · Grupo SIGH_GR04</div>
+
+</body>
+</html>
